@@ -1,0 +1,39 @@
+@if (store.loading()) {
+  <div class="loading-overlay" aria-live="polite">
+    <div class="loading-content">
+      <span class="spinner"></span>
+      <span>Loading...</span>
+    </div>
+  </div>
+}
+
+@let error = store.error();
+@if (error) {
+  <p class="error" role="alert">{{ error }}</p>
+}
+
+<app-user-editor />
+
+@if (store.hasSelection()) {
+  <section class="details-section">
+    <app-selected-user-name />
+  </section>
+
+  <section class="orders-section">
+    <h2 class="section-title">Orders</h2>
+    <ul class="order-list">
+      @for (order of store.selectedUserOrders(); track order.id) {
+        <li class="order-item">
+          <span class="order-id">#{{ order.id }}</span>
+          <span class="order-total">{{ order.total | currency }}</span>
+        </li>
+      } @empty {
+        <li class="order-item empty">No orders found</li>
+      }
+    </ul>
+    <div class="order-item total">
+      <span class="order-id">Total</span>
+      <span class="order-total">{{ store.selectedUserSummary().totalOrdersAmount | currency }}</span>
+    </div>
+  </section>
+}

@@ -1,0 +1,101 @@
+.user-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: opacity 0.2s ease;
+}
+
+.user-buttons.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn-add {
+  padding: 8px 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #a7f3d0;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #059669;
+  transition: all 0.15s ease;
+}
+
+.btn-add:hover {
+  background: #d1fae5;
+  border-color: #059669;
+  color: #047857;
+}
+
+/* Accordion */
+.accordion {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+  margin-bottom: 0;
+}
+
+.accordion.open {
+  max-height: 80px;
+  opacity: 1;
+  margin-bottom: 24px;
+}
+
+.accordion-content {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.edit-input {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  outline: none;
+  width: 220px;
+  transition: border-color 0.15s ease;
+}
+
+.edit-input:focus {
+  border-color: #4f46e5;
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.icon-btn.save {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.icon-btn.save:hover {
+  background: #d1fae5;
+}
+
+.icon-btn.cancel {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.icon-btn.cancel:hover {
+  background: #fecaca;
+}

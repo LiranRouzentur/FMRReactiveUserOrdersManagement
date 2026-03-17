@@ -1,0 +1,39 @@
+@let selectedId = store.selectedUserId();
+@let editing = isEditing();
+
+<div class="user-buttons" [class.disabled]="editing" role="group" aria-label="Select a user">
+  @for (user of store.userEntities(); track user.id) {
+    <app-user-chip
+      [label]="user.name"
+      [active]="selectedId === user.id"
+      [disabled]="editing"
+      [showActions]="selectedId === user.id && !editing"
+      (selected)="selectUser(user.id)"
+      (edited)="openEdit()"
+      (deleted)="deleteUser()"
+    />
+  }
+  <button class="btn-add" (click)="openAdd()" [disabled]="editing">+ Add</button>
+</div>
+
+<div class="accordion" [class.open]="editing">
+  <div class="accordion-content">
+    <input
+      #editInput
+      class="edit-input"
+      [ngModel]="editName()"
+      (ngModelChange)="editName.set($event)"
+      [placeholder]="editMode() === 'add' ? 'Enter username' : 'Edit username'"
+      maxlength="50"
+    />
+    <button class="icon-btn save" (click)="save()" aria-label="Save">&#10003;</button>
+    <button class="icon-btn cancel" (click)="cancel()" aria-label="Cancel">&#10005;</button>
+  </div>
+</div>
+
+<app-confirm-modal
+  [visible]="confirmVisible()"
+  [message]="confirmMessage()"
+  (confirmed)="onConfirm()"
+  (cancelled)="onCancel()"
+/>

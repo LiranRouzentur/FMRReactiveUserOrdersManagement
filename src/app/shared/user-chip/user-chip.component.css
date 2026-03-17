@@ -1,0 +1,68 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 24px;
+  background: #fff;
+  transition: all 0.2s ease;
+  gap: 2px;
+  padding-right: 0;
+}
+
+.chip:hover {
+  border-color: #818cf8;
+  box-shadow: 0 1px 4px rgba(79, 70, 229, 0.1);
+}
+
+.chip.active {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  padding-right: 6px;
+}
+
+.chip-name {
+  padding: 8px 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #374151;
+  transition: color 0.15s ease;
+}
+
+.chip:hover .chip-name {
+  color: #4f46e5;
+}
+
+.chip.active .chip-name {
+  color: #fff;
+  padding-right: 8px;
+}
+
+.chip-icon {
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.chip-icon.edit:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.chip-icon.delete:hover {
+  background: rgba(239, 68, 68, 0.4);
+  color: #fff;
+}
